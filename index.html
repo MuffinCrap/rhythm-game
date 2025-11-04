@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhythm Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>Rhythm Game</h1>
+            <div class="stats">
+                <div class="score">Score: <span id="score">0</span></div>
+                <div class="combo">Combo: <span id="combo">0</span></div>
+                <div class="accuracy">Accuracy: <span id="accuracy">100</span>%</div>
+            </div>
+        </div>
+
+        <div class="game-info">
+            <button id="startBtn" class="start-btn">START GAME</button>
+            <div id="countdown" class="countdown"></div>
+        </div>
+
+        <div class="game-board">
+            <div class="lane" data-key="a">
+                <div class="key-label">A</div>
+                <div class="hit-zone"></div>
+            </div>
+            <div class="lane" data-key="s">
+                <div class="key-label">S</div>
+                <div class="hit-zone"></div>
+            </div>
+            <div class="lane" data-key="d">
+                <div class="key-label">D</div>
+                <div class="hit-zone"></div>
+            </div>
+            <div class="lane" data-key="j">
+                <div class="key-label">J</div>
+                <div class="hit-zone"></div>
+            </div>
+            <div class="lane" data-key="k">
+                <div class="key-label">K</div>
+                <div class="hit-zone"></div>
+            </div>
+            <div class="lane" data-key="l">
+                <div class="key-label">L</div>
+                <div class="hit-zone"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

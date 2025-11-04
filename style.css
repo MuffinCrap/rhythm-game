@@ -1,0 +1,191 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.game-container {
+    width: 900px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    color: #fff;
+    font-size: 2.5em;
+    text-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px;
+    color: #fff;
+    font-size: 1.2em;
+}
+
+.stats > div {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+.stats span {
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.game-info {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.start-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.5em;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.start-btn:hover {
+    transform: scale(1.05);
+}
+
+.start-btn:active {
+    transform: scale(0.95);
+}
+
+.countdown {
+    color: #ffd700;
+    font-size: 3em;
+    font-weight: bold;
+    margin-top: 10px;
+    text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+.game-board {
+    display: flex;
+    justify-content: space-between;
+    height: 600px;
+    position: relative;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    padding: 10px;
+    gap: 10px;
+}
+
+.lane {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.lane.active {
+    background: rgba(102, 126, 234, 0.3);
+    border-color: #667eea;
+    box-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+}
+
+.key-label {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    color: #fff;
+    font-size: 2em;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    z-index: 10;
+}
+
+.hit-zone {
+    position: absolute;
+    bottom: 60px;
+    width: 100%;
+    height: 80px;
+    background: rgba(255, 215, 0, 0.2);
+    border: 3px solid rgba(255, 215, 0, 0.5);
+    border-radius: 10px;
+}
+
+.note {
+    position: absolute;
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 3px solid #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    animation: fall linear;
+}
+
+@keyframes fall {
+    from {
+        top: -60px;
+    }
+    to {
+        top: 600px;
+    }
+}
+
+.hit-effect {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-size: 2em;
+    font-weight: bold;
+    animation: fadeOut 0.5s;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.hit-effect.perfect {
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+}
+
+.hit-effect.good {
+    color: #4ade80;
+    text-shadow: 0 0 10px rgba(74, 222, 128, 0.8);
+}
+
+.hit-effect.miss {
+    color: #f87171;
+    text-shadow: 0 0 10px rgba(248, 113, 113, 0.8);
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+}
